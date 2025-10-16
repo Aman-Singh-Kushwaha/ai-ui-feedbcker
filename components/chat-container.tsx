@@ -59,24 +59,24 @@ export function ChatContainer() {
   const isGenerating = status === 'streaming' || status === 'submitted';
 
   return (
-    <Card className="w-full max-w-2xl h-[90vh] flex flex-col">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>AI UI Designer</CardTitle>
+    <div className="flex flex-col h-screen  max-w-5xl mx-auto">
+      <header className="flex items-center justify-between p-4">
+        <h1 className="text-lg font-semibold">AI UI Designer</h1>
         <Button variant="outline" onClick={handleNewChat}>
           New Chat
         </Button>
-      </CardHeader>
-      <CardContent className="flex-1 overflow-hidden">
+      </header>
+      <div className="flex-1 overflow-y-auto p-4">
         <MessageList messages={messages} isGenerating={isGenerating} />
-      </CardContent>
-      <CardFooter>
+      </div>
+      <footer className="p-4 flex justify-center">
         <ChatForm
           handleSubmit={handleSubmit}
           isGenerating={isGenerating}
           stop={stop}
         />
-      </CardFooter>
+      </footer>
       <Toaster />
-    </Card>
+    </div>
   );
 }

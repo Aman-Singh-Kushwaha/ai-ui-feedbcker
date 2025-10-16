@@ -43,7 +43,7 @@ export function ChatForm({ handleSubmit, isGenerating, stop }: ChatFormProps) {
   return (
     <PromptInput 
       onSubmit={handleFormSubmit} 
-      className="w-full" 
+      className="max-w-4xl w-full bg-zinc-50 dark:bg-zinc-950 drop-shadow-2xl" 
       globalDrop 
       multiple
       maxFileSize={maxFileSize}

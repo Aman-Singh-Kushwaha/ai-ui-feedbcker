@@ -3,7 +3,7 @@ import { Toaster } from '@/components/ui/sonner';
 
 export default function Page() {
   return (
-    <main className="flex justify-center items-center h-screen">
+    <main>
       <ChatContainer />
       <Toaster/>
     </main>
