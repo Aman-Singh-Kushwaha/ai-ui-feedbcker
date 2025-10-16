@@ -16,6 +16,7 @@ import {
   PromptInputMessage
 } from '@/components/ai-elements/prompt-input';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+import { toast } from 'sonner';
 
 interface ChatFormProps {
   handleSubmit: (message: PromptInputMessage) => void;
@@ -26,13 +27,29 @@ interface ChatFormProps {
 export function ChatForm({ handleSubmit, isGenerating, stop }: ChatFormProps) {
   const [text, setText] = useState('');
 
+  const maxFileSize = process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB
+    ? parseFloat(process.env.NEXT_PUBLIC_MAX_FILE_SIZE_MB) * 1024 * 1024
+    : 4.5 * 1024 * 1024; // 4.5MB default
+
+  const handleError = (error: { code: string; message: string }) => {
+    toast.error(error.message);
+  };
+
   const handleFormSubmit = (message: PromptInputMessage) => {
     handleSubmit(message);
     setText('');
   };
 
   return (
-    <PromptInput onSubmit={handleFormSubmit} className="w-full" globalDrop multiple>
+    <PromptInput 
+      onSubmit={handleFormSubmit} 
+      className="w-full" 
+      globalDrop 
+      multiple
+      maxFileSize={maxFileSize}
+      onError={handleError}
+      accept="image/*"
+    >
       <PromptInputBody>
         <PromptInputAttachments>
           {(attachment) => (

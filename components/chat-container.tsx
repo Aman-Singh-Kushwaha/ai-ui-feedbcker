@@ -5,6 +5,8 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { MessageList } from './message-list';
 import { ChatForm } from './chat-form';
 import { PromptInputMessage } from '@/components/ai-elements/prompt-input';
+import { Toaster } from '@/components/ui/sonner';
+import { Button } from '@/components/ui/button';
 
 export function ChatContainer() {
   const { messages, sendMessage, status, stop, setMessages } = useChat();
@@ -22,8 +24,14 @@ export function ChatContainer() {
   useEffect(() => {
     if (messages.length > 0) {
       sessionStorage.setItem('chat-session', JSON.stringify(messages));
+    } else {
+      sessionStorage.removeItem('chat-session');
     }
   }, [messages]);
+
+  const handleNewChat = () => {
+    setMessages([]);
+  };
 
   const handleSubmit = async (message: PromptInputMessage) => {
     const hasText = Boolean(message.text);
@@ -43,8 +51,11 @@ export function ChatContainer() {
 
   return (
     <Card className="w-full max-w-2xl h-[90vh] flex flex-col">
-      <CardHeader>
+      <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle>AI UI Designer</CardTitle>
+        <Button variant="outline" onClick={handleNewChat}>
+          New Chat
+        </Button>
       </CardHeader>
       <CardContent className="flex-1 overflow-hidden">
         <MessageList messages={messages} isGenerating={isGenerating} />
@@ -56,6 +67,7 @@ export function ChatContainer() {
           stop={stop}
         />
       </CardFooter>
+      <Toaster />
     </Card>
   );
 }
