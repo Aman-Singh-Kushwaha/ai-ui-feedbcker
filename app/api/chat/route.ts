@@ -2,7 +2,7 @@
 import { convertToModelMessages, streamText } from 'ai';
 import { google } from '@ai-sdk/google';
 
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || `gemini-2.5-flash`
 
@@ -34,10 +34,10 @@ Your feedback must be:
 <output_format>
 For each section of the UI:
 - Section name
-- direct observations on what doesn't work
+- 1-3 direct very short observations on what doesn't work
 - 1-2 specific suggestions for improvement
 
-For overall design:
+For overall design (no need for section or subsections name):
 - Holistic assessment of consistency with Apple/MacOS design language
 - 3-5 actionable recommendations for enhancing clarity, user-centricity, glassmorphism, and minimalism
 </output_format>
@@ -59,7 +59,9 @@ export async function POST(req: Request) {
     model: google(GEMINI_MODEL),
     system: SYSTEM_PROMPT,
     messages: convertToModelMessages(messages),
-    
+    onError: (error) => {
+      console.error("AI Stream Error:", error);
+    },
   });
 
   return result.toUIMessageStreamResponse();

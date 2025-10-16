@@ -7,9 +7,18 @@ import { ChatForm } from './chat-form';
 import { PromptInputMessage } from '@/components/ai-elements/prompt-input';
 import { Toaster } from '@/components/ui/sonner';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 
 export function ChatContainer() {
-  const { messages, sendMessage, status, stop, setMessages } = useChat();
+  const { messages, sendMessage, status, stop, setMessages, error } = useChat();
+
+  // Display errors
+  useEffect(() => {
+    if (error) {
+      console.log(error)
+      toast.error(error.message);
+    }
+  }, [error]);
 
   // Load messages from session storage on initial render
   useEffect(() => {
