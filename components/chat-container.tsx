@@ -1,12 +1,29 @@
 'use client';
 import { useChat } from '@ai-sdk/react';
+import { useEffect } from 'react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { MessageList } from './message-list';
 import { ChatForm } from './chat-form';
 import { PromptInputMessage } from '@/components/ai-elements/prompt-input';
 
 export function ChatContainer() {
-  const { messages, sendMessage, status, stop } = useChat();
+  const { messages, sendMessage, status, stop, setMessages } = useChat();
+
+  // Load messages from session storage on initial render
+  useEffect(() => {
+    const savedMessages = sessionStorage.getItem('chat-session');
+    if (savedMessages) {
+      setMessages(JSON.parse(savedMessages));
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Save messages to session storage on change
+  useEffect(() => {
+    if (messages.length > 0) {
+      sessionStorage.setItem('chat-session', JSON.stringify(messages));
+    }
+  }, [messages]);
 
   const handleSubmit = async (message: PromptInputMessage) => {
     const hasText = Boolean(message.text);

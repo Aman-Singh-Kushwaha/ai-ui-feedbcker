@@ -29,9 +29,6 @@ export function MessageList({ messages, isGenerating }: MessageListProps) {
         ) : (
           messages.map(m => (
             <Message from={m.role} key={m.id}>
-              <Avatar>
-                <AvatarFallback>{m.role === 'user' ? 'You' : 'AI'}</AvatarFallback>
-              </Avatar>
               <MessageContent>
                 {m.parts.map((part, index) => {
                   if (part.type === 'text') {
@@ -42,17 +39,20 @@ export function MessageList({ messages, isGenerating }: MessageListProps) {
                   return null;
                 })}
               </MessageContent>
+              <Avatar>
+                <AvatarFallback>{m.role === 'user' ? 'You' : 'AI'}</AvatarFallback>
+              </Avatar>
             </Message>
           ))
         )}
         {isGenerating && messages[messages.length - 1]?.role === 'user' && (
           <Message from="assistant">
-            <Avatar>
-              <AvatarFallback>AI</AvatarFallback>
-            </Avatar>
             <MessageContent>
               <Shimmer>Thinking...</Shimmer>
             </MessageContent>
+            <Avatar>
+              <AvatarFallback>AI</AvatarFallback>
+            </Avatar>
           </Message>
         )}
       </ConversationContent>
